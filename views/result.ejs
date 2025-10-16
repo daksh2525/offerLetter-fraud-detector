@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 40px 20px; }
+    .container { max-width: 700px; }
+    .card { border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: none; }
+    .verdict-box { padding: 30px; border-radius: 15px; text-align: center; color: white; margin-bottom: 30px; }
+    .verdict-likely-fake { background: linear-gradient(135deg, #f93b1d 0%, #ea1e63 100%); }
+    .verdict-suspicious { background: linear-gradient(135deg, #ffa500 0%, #ff6b6b 100%); }
+    .verdict-genuine { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .score-circle { font-size: 48px; font-weight: 700; margin: 15px 0; }
+    .reasons-box { background: #f8f9ff; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #667eea; }
+    .reasons-box h5 { color: #667eea; margin-bottom: 15px; }
+    .reasons-box li { margin: 8px 0; color: #333; }
+    .keywords-box { background: #fff5f5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff6b6b; }
+    .keywords-box h5 { color: #ff6b6b; margin-bottom: 15px; }
+    .keyword-badge { display: inline-block; background: #ff6b6b; color: white; padding: 5px 10px; border-radius: 5px; margin: 3px; font-size: 12px; }
+    .advice-box { background: #f0fdf4; padding: 20px; border-radius: 10px; border-left: 4px solid #22c55e; }
+    .advice-box h5 { color: #22c55e; margin-bottom: 10px; }
+    .btn-home { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; padding: 12px 30px; font-weight: 600; }
+    .btn-home:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); }
+    .score-bar { height: 30px; border-radius: 15px; background: #e0e0e0; overflow: hidden; margin: 10px 0; }
+    .score-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <% if (verdict === 'Likely Fake') { %>
+        <div class="verdict-box verdict-likely-fake">
+          <h1>⚠️ LIKELY FAKE</h1>
+          <div class="score-circle"><%= finalScore || 0 %>%</div>
+          <p>High risk of fraud detected</p>
+        </div>
+      <% } else if (verdict === 'Suspicious') { %>
+        <div class="verdict-box verdict-suspicious">
+          <h1>⚠️ SUSPICIOUS</h1>
+          <div class="score-circle"><%= finalScore || 0 %>%</div>
+          <p>Moderate risk indicators present</p>
+        </div>
+      <% } else { %>
+        <div class="verdict-box verdict-genuine">
+          <h1>✅ LIKELY GENUINE</h1>
+          <div class="score-circle"><%= finalScore || 0 %>%</div>
+          <p>Low fraud risk detected</p>
+        </div>
+      <% } %>
+
+      <div class="card-body p-4">
+        <h5 style="color: #333; margin-bottom: 15px;">📊 Analysis Scores</h5>
+        <p><strong>Rule-based Score:</strong> <%= ruleScore || 0 %>%</p>
+        <div class="score-bar"><div class="score-fill" style="width: <%= ruleScore || 0 %>%;"><%= ruleScore || 0 %>%</div></div>
+        
+        <p style="margin-top: 15px;"><strong>AI Analysis Score (Gemini):</strong> <%= aiScore || 0 %>%</p>
+        <div class="score-bar"><div class="score-fill" style="width: <%= aiScore || 0 %>%;"><%= aiScore || 0 %>%</div></div>
+        
+        <p style="margin-top: 15px;"><strong>Final Verdict Score:</strong> <%= finalScore || 0 %>%</p>
+        <div class="score-bar"><div class="score-fill" style="width: <%= finalScore || 0 %>%;"><%= finalScore || 0 %>%</div></div>
+
+        <% if (topReasons && topReasons.length > 0) { %>
+          <div class="reasons-box">
+            <h5>🚨 Top Concerns</h5>
+            <ul>
+              <% topReasons.forEach(reason => { %>
+                <li><%= reason %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <% if (suspiciousKeywords && suspiciousKeywords.length > 0) { %>
+          <div class="keywords-box">
+            <h5>🔍 Suspicious Keywords Detected</h5>
+            <% suspiciousKeywords.forEach(keyword => { %>
+              <span class="keyword-badge"><%= keyword %></span>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <% if (advice) { %>
+          <div class="advice-box">
+            <h5>💡 Advice</h5>
+            <p><%= advice %></p>
+            <p style="margin-top: 10px; font-size: 12px; opacity: 0.7;"><em>Analysis powered by Google Gemini AI + Machine Learning Rules Engine</em></p>
+          </div>
+        <% } %>
+
+        <a href="/" class="btn btn-primary btn-home mt-4 w-100">← Check Another Offer</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

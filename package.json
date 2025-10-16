@@ -1,0 +1,34 @@
+{
+  "name": "offer-fraud-detector",
+  "version": "1.0.0",
+  "description": "AI-powered internship offer letter fraud detection system",
+  "keywords": [
+    "fraud",
+    "detection",
+    "offers",
+    "internship",
+    "gemini",
+    "ai"
+  ],
+  "license": "MIT",
+  "author": "Daksh",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx nodemon app.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.1.3",
+    "dotenv": "^16.0.3",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^5.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}

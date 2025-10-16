@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Offer Fraud Detector</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 40px 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .container { max-width: 600px; }
+    .card { border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); border: none; }
+    .card-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 0; padding: 25px; }
+    .card-header h1 { font-size: 28px; font-weight: 700; margin: 0; }
+    .form-group { margin-bottom: 20px; }
+    label { font-weight: 600; color: #333; margin-bottom: 8px; }
+    .form-control, .form-select { border-radius: 8px; border: 2px solid #e0e0e0; padding: 12px; }
+    .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); }
+    .btn-submit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; padding: 12px 30px; font-weight: 600; margin-top: 15px; width: 100%; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); }
+    .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+    .file-label { display: block; padding: 20px; border: 2px dashed #667eea; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s; background: #f8f9ff; }
+    .file-label:hover { background: #f0f2ff; border-color: #764ba2; }
+    .info-box { background: #f0f2ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #667eea; font-size: 14px; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>🔍 Offer Fraud Detector</h1>
+        <p style="margin: 10px 0 0 0; opacity: 0.9;">AI-powered verification for internship offers</p>
+      </div>
+      <div class="card-body p-4">
+        <div class="info-box">
+          <strong>⚠️ Protect Yourself:</strong> Upload your offer letter and answer a few questions. Our AI will analyze it for fraud signs.
+        </div>
+        
+        <form method="POST" action="/analyze" enctype="multipart/form-data">
+          <div class="form-group">
+            <label for="offerFile">Upload Offer Letter (PDF/Image)</label>
+            <div class="file-input-wrapper">
+              <input type="file" class="form-control" id="offerFile" name="offerFile" accept=".pdf,.jpg,.jpeg,.png" required style="display: none;">
+              <label for="offerFile" class="file-label">
+                <span id="fileName">📎 Click to upload or drag & drop</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="companyName">Company Name</label>
+            <input type="text" class="form-control" id="companyName" name="companyName" placeholder="e.g., TechCorp India" required>
+          </div>
+
+          <div class="form-group">
+            <label for="offerLetterTimeframeDays">How many days after applying did you receive this offer?</label>
+            <input type="number" class="form-control" id="offerLetterTimeframeDays" name="offerLetterTimeframeDays" placeholder="e.g., 2" required>
+          </div>
+
+          <div class="form-group">
+            <label for="interviewConducted">Was an interview conducted?</label>
+            <select class="form-select" id="interviewConducted" name="interviewConducted" required>
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentDemanded">Was any payment demanded?</label>
+            <select class="form-select" id="paymentDemanded" name="paymentDemanded" required>
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="communicationChannel">Communication Channel</label>
+            <select class="form-select" id="communicationChannel" name="communicationChannel" required>
+              <option value="">-- Select --</option>
+              <option value="Official Email">Official Company Email</option>
+              <option value="Gmail/Yahoo">Gmail or Yahoo</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">🚀 Analyze Offer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('offerFile');
+    const fileLabel = document.querySelector('.file-label');
+    const fileName = document.getElementById('fileName');
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) {
+        fileName.textContent = '✅ ' + e.target.files[0].name;
+      }
+    });
+
+    fileLabel.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileLabel.style.background = '#e8ebff';
+    });
+
+    fileLabel.addEventListener('dragleave', () => {
+      fileLabel.style.background = '#f8f9ff';
+    });
+
+    fileLabel.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileInput.files = e.dataTransfer.files;
+      fileName.textContent = '✅ ' + e.dataTransfer.files[0].name;
+    });
+  </script>
+</body>
+</html>
